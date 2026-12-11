@@ -9,18 +9,20 @@ def solve(data):
         return 0
     if m < n - 1:
         return -1
-    U = list(map(int, v[2::3]))
-    V = list(map(int, v[3::3]))
+    # endpoints stay as bytes and are parsed only for edges Kruskal reaches:
+    # dense graphs finish after a small share of their edges
+    U = v[2::3]
+    V = v[3::3]
     W = list(map(int, v[4::3]))
     order = sorted(range(m), key=W.__getitem__)
     parent = list(range(n))
     need = n - 1
     total = 0
     for e in order:
-        a = U[e]
+        a = int(U[e])
         while parent[a] != a:
             parent[a] = a = parent[parent[a]]
-        b = V[e]
+        b = int(V[e])
         while parent[b] != b:
             parent[b] = b = parent[parent[b]]
         if a != b:
